@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Custom theme variables for rich military aesthetics */
+:root {
+  --primary-army: #2C5E43;      /* Rich Tactical Army Green */
+  --primary-hover: #1E3F2E;     /* Darker shade for active/hover states */
+  --accent-gold: #C5A059;       /* Prestigious Brushed Brass/Gold */
+  --accent-gold-bright: #D4AF37;/* Bright Royal Gold */
+  --sage-light: #8EAB96;        /* Elegant Light Sage for dark contrast */
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom interactive animations and effects */
+@keyframes radar-sweep {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.animate-radar {
+  animation: radar-sweep 2.5s cubic-bezier(0.25, 0, 0, 1) infinite;
+}
+
+@keyframes ashoka-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.3)) brightness(0.9);
+  }
+  50% {
+    filter: drop-shadow(0 0 35px rgba(212, 175, 55, 0.65)) brightness(1.1);
+  }
+}
+
+.animate-ashoka-glow {
+  animation: ashoka-glow 6s ease-in-out infinite;
+}
+
+/* Smooth micro-interaction transitions */
+.transition-tactical {
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Premium sliding highlight on hover for buttons */
+.btn-tactical {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-tactical::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  opacity: 0;
+}
+
+.btn-tactical:hover::after {
+  opacity: 1;
+  left: 125%;
+}
+
+.card-tactical {
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.card-tactical:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary-army);
+  box-shadow: 0 20px 40px rgba(44, 94, 67, 0.08);
+}
