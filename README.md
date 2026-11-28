@@ -2,7 +2,7 @@
 
 Live site: https://drdo-frontend-gold.vercel.app
 
-An animated website about DRDO's divisions, major innovations and past leaders, built with React 19 and Vite. It is the standalone frontend of my [DRDO internship project](https://github.com/ananya411-robinson/drdo-internship).
+An animated website about DRDO's divisions, major innovations and past leaders, built with React 19 and Vite. It is the standalone frontend of my [DRDO internship project](https://github.com/ananya411-robinson/drdo-awareness-portal).
 
 This is an educational project and not an official DRDO website. Images and logos belong to their owners.
 
@@ -30,8 +30,8 @@ This is an educational project and not an official DRDO website. Images and logo
 ## Running locally
 
 ```bash
-git clone https://github.com/ananya411-robinson/drdo-frontend.git
-cd drdo-frontend
+git clone https://github.com/ananya411-robinson/drdo-awareness-portal-frontend.git
+cd drdo-awareness-portal-frontend
 npm install
 npm run dev
 ```
