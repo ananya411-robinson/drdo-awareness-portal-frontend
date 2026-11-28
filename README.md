@@ -1,16 +1,62 @@
-# React + Vite
+# DRDO Awareness Portal (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live site: https://drdo-frontend-gold.vercel.app
 
-Currently, two official plugins are available:
+An animated website about DRDO's divisions, major innovations and past leaders, built with React 19 and Vite. It is the standalone frontend of my [DRDO internship project](https://github.com/ananya411-robinson/drdo-internship).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This is an educational project and not an official DRDO website. Images and logos belong to their owners.
 
-## React Compiler
+## Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* Home with scroll based text animations
+* About, covering DRDO and past leaders including Dr. A.P.J. Abdul Kalam
+* Divisions, covering land, air and naval work
+* Innovations, covering systems such as Agni, Akash, Arjun, Astra, Nag, Netra, Swathi, Tapas, Tejas and Varunastra
+* Intel Assistant, a chat assistant that uses the Gemini API
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Purpose | Technology |
+|---|---|
+| Framework | React 19, Vite |
+| Routing | React Router 7 |
+| Styling | Tailwind CSS 4 |
+| Animation | Framer Motion, Lenis |
+| 3D | three.js with React Three Fiber and drei |
+| Icons | lucide-react, react-icons |
+| AI | Gemini API |
+| Hosting | Vercel |
+
+## Running locally
+
+```bash
+git clone https://github.com/ananya411-robinson/drdo-frontend.git
+cd drdo-frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173
+
+The assistant needs a Gemini API key in `src/utils/gemini.js`. Do not commit a real key. In production the request should go through a small backend so the key is never sent to the browser.
+
+Production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project structure
+
+```
+src/
+├── animations/    RevealOnScroll
+├── components/    IntelAssistant, ScrollTextReveal
+├── data/          site content
+├── pages/         Home, About, Divisions, Innovations
+├── utils/         Gemini API client
+├── App.jsx
+└── main.jsx
+public/            images
+```
